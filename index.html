@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rejseapp</title>
+<meta name="theme-color" content="#0f4c5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rejseapp">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <form id="soegForm" autocomplete="off">
+    <input id="soeg" type="search" placeholder="Søg by eller sted – fx Firenze" enterkeyhint="search">
+    <button type="button" id="her" title="Her hvor jeg er">📍</button>
+    <button type="button" id="indst" title="Indstillinger">⚙︎</button>
+  </form>
+  <div id="stedLinje">
+    <span id="stedNavn">Rejseapp</span>
+    <select id="radius" title="Radius">
+      <option value="800">800 m</option>
+      <option value="1500" selected>1,5 km</option>
+      <option value="3000">3 km</option>
+      <option value="6000">6 km</option>
+    </select>
+  </div>
+  <nav id="faner"></nav>
+</header>
+
+<main>
+  <div id="vaelger" hidden></div>
+  <div id="status"></div>
+  <div id="visningSkift" hidden>
+    <button data-v="liste" class="aktiv">Liste</button><button data-v="kort">Kort</button>
+  </div>
+  <div id="filtre"></div>
+  <section id="liste"></section>
+  <div id="kort" hidden></div>
+</main>
+
+<div id="ark" hidden>
+  <div id="arkBaggrund"></div>
+  <article id="arkIndhold"></article>
+</div>
+
+<dialog id="indstDialog">
+  <form method="dialog">
+    <h2>Indstillinger</h2>
+    <label>E-mail til MyMemory-oversættelse (valgfri – giver 50.000 tegn/dag)
+      <input id="iEmail" type="email" placeholder="dig@eksempel.dk"></label>
+    <label>Lokal AI (din iMac via Tailscale, https) – valgfri
+      <input id="iAI" type="url" placeholder="https://imac.dit-net.ts.net"></label>
+    <p class="lille">Med lokal AI oversættes alt på din egen Mac. Uden: MyMemory.</p>
+    <p class="lille">Kilder: OpenStreetMap, Wikipedia, Wikivoyage, X-Wines (CC0). Ingen Google, ingen reklame, ingen sporing.</p>
+    <menu><button value="ok">Gem</button></menu>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

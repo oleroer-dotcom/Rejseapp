@@ -1,0 +1,75 @@
+[hidden] { display: none !important; }
+:root {
+  --blaa: #0f4c5c; --blaa2: #16697a; --sand: #f6f1e7; --tekst: #1d2730; --graa: #6b7680;
+  --kort: #ffffff; --kant: #e3ddd0; --orange: #e07a2f; --lilla: #7b3fa0;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sand: #12181d; --tekst: #e8edf0; --graa: #9aa6b0; --kort: #1b242b; --kant: #2a353e; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sand); color: var(--tekst);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+header { position: sticky; top: 0; z-index: 1000; background: var(--blaa); color: #fff;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 0; box-shadow: 0 2px 8px #0003; }
+#soegForm { display: flex; gap: 6px; }
+#soeg { flex: 1; font-size: 17px; padding: 9px 12px; border-radius: 10px; border: 0; min-width: 0; }
+header button { background: var(--blaa2); color: #fff; border: 0; border-radius: 10px; font-size: 18px; width: 42px; }
+#stedLinje { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px 4px; }
+#stedNavn { font-weight: 700; font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#radius { background: var(--blaa2); color: #fff; border: 0; border-radius: 8px; padding: 4px 6px; font-size: 14px; }
+#faner { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+#faner::-webkit-scrollbar { display: none; }
+#faner button { flex: none; width: auto; font-size: 14px; padding: 6px 11px; border-radius: 16px;
+  background: transparent; border: 1px solid #ffffff55; }
+#faner button.aktiv { background: #fff; color: var(--blaa); font-weight: 700; }
+#faner .antal { opacity: .7; font-size: 12px; margin-left: 3px; }
+main { padding: 10px 10px calc(env(safe-area-inset-bottom) + 30px); max-width: 760px; margin: 0 auto; }
+#status { color: var(--graa); font-size: 14px; }
+#status .fejl { color: var(--orange); }
+#visningSkift { display: flex; margin: 6px 0 8px; border: 1px solid var(--kant); border-radius: 9px; overflow: hidden; }
+#visningSkift button { flex: 1; border: 0; padding: 7px; background: var(--kort); color: var(--tekst); font-size: 15px; }
+#visningSkift button.aktiv { background: var(--blaa); color: #fff; }
+#filtre { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+#filtre::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1px solid var(--kant); background: var(--kort); color: var(--tekst);
+  border-radius: 14px; padding: 5px 10px; font-size: 14px; }
+.chip.aktiv { background: var(--blaa); color: #fff; border-color: var(--blaa); }
+#kort { height: calc(100vh - 230px); min-height: 320px; border-radius: 12px; overflow: hidden; }
+.gruppe { margin: 14px 2px 6px; font-weight: 700; color: var(--graa); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.raekke { display: flex; gap: 10px; background: var(--kort); border: 1px solid var(--kant); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 7px; align-items: flex-start; cursor: pointer; }
+.prik { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-top: 6px; }
+.raekke .midt { flex: 1; min-width: 0; }
+.raekke .navn { font-weight: 650; }
+.raekke .under { color: var(--graa); font-size: 14px; }
+.raekke .tekst { font-size: 14px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.raekke .hoejre { text-align: right; font-size: 13px; color: var(--graa); white-space: nowrap; }
+.maerke { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 8px;
+  background: #e07a2f22; color: var(--orange); margin-left: 4px; vertical-align: 1px; }
+.stjerner { color: var(--orange); font-weight: 700; }
+.boks { background: var(--kort); border: 1px solid var(--kant); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.boks h3 { margin: 0 0 6px; font-size: 17px; }
+.lille { font-size: 13px; color: var(--graa); }
+.knap { display: inline-block; background: var(--blaa); color: #fff; border: 0; border-radius: 9px; padding: 8px 12px;
+  font-size: 15px; text-decoration: none; margin: 4px 6px 4px 0; cursor: pointer; }
+.knap.lys { background: transparent; color: var(--blaa2); border: 1px solid var(--blaa2); }
+@media (prefers-color-scheme: dark) { .knap.lys { color: #7fc8d6; border-color: #7fc8d6; } }
+a { color: var(--blaa2); }
+@media (prefers-color-scheme: dark) { a { color: #7fc8d6; } }
+#vaelger .raekke { cursor: pointer; }
+#ark { position: fixed; inset: 0; z-index: 2000; }
+#arkBaggrund { position: absolute; inset: 0; background: #0006; }
+#arkIndhold { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88vh; overflow-y: auto;
+  background: var(--sand); border-radius: 16px 16px 0 0; padding: 14px 16px calc(env(safe-area-inset-bottom) + 20px);
+  max-width: 760px; margin: 0 auto; }
+#arkIndhold img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; }
+#arkIndhold h2 { margin: 6px 0 2px; }
+.luk { float: right; background: var(--kant); border: 0; border-radius: 50%; width: 32px; height: 32px; font-size: 18px; color: var(--tekst); }
+.fakta div { margin: 3px 0; font-size: 15px; }
+dialog { border: 0; border-radius: 14px; max-width: 420px; width: 92%; background: var(--sand); color: var(--tekst); }
+dialog label { display: block; margin: 10px 0; font-size: 14px; }
+dialog input { width: 100%; padding: 8px; font-size: 16px; border-radius: 8px; border: 1px solid var(--kant); margin-top: 4px; }
+dialog menu { padding: 0; text-align: right; }
+.oversat { border-left: 3px solid var(--blaa2); padding-left: 8px; margin-top: 6px; }
+.leaflet-popup-content { font-size: 14px; }
